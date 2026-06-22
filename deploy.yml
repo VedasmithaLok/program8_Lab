@@ -1,0 +1,13 @@
+---
+- name: Deploy Maven Artifact
+  hosts: localhost
+  tasks:
+
+    - name: Copy JAR file
+      copy:
+        src: /mnt/c/Users/vedas/IdeaProjects/program8_Lab/target/program8_Lab-1.0-SNAPSHOT.jar
+        dest: /tmp/program8_lab-1.0-SNAPSHOT.jar
+        remote_src: yes
+
+    - name: Run JAR
+      shell: "java -jar /tmp/program8_lab-1.0-SNAPSHOT.jar &"
